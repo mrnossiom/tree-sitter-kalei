@@ -398,10 +398,18 @@ module.exports = grammar({
   }
 });
 
+/**
+ * @param {RuleOrLiteral} sep
+ * @param {RuleOrLiteral} rule
+ */
 function sepBy1(sep, rule) {
   return seq(rule, repeat(seq(sep, rule)));
 }
 
+/**
+ * @param {RuleOrLiteral} sep
+ * @param {RuleOrLiteral} rule
+ */
 function sepBy(sep, rule) {
   return optional(sepBy1(sep, rule));
 }
