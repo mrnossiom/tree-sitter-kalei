@@ -32,7 +32,11 @@ jobs:
 
       - uses: cachix/install-nix-action@v27
 
-      - name: Generate parser
+      - name: Generate bindings
+        working-directory: source
+        run: nix shell .#tree-sitter --command tree-sitter init
+
+      - name: Generate parser source
         working-directory: source
         run: nix shell .#tree-sitter --command tree-sitter generate
 
